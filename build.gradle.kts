@@ -5,26 +5,30 @@ plugins {
 group = "dev.zypec.jkit"
 version = "1.0.0"
 
-repositories {
-    mavenCentral()
-}
+subprojects {
+    apply { plugin("java") }
 
-dependencies {
-    // JUnit
-    testImplementation(platform("org.junit:junit-bom:6.0.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    repositories {
+        mavenCentral()
+    }
 
-    // Lombok
-    compileOnly("org.projectlombok:lombok:1.18.48")
-    annotationProcessor("org.projectlombok:lombok:1.18.48")
+    dependencies {
+        // JUnit
+        testImplementation(platform("org.junit:junit-bom:6.0.0"))
+        testImplementation("org.junit.jupiter:junit-jupiter")
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    testCompileOnly("org.projectlombok:lombok:1.18.48")
-    testAnnotationProcessor("org.projectlombok:lombok:1.18.48")
+        // Lombok
+        compileOnly("org.projectlombok:lombok:1.18.48")
+        annotationProcessor("org.projectlombok:lombok:1.18.48")
 
-    // Adventure
-    implementation("net.kyori:adventure-api:5.2.0")
-    implementation("net.kyori:adventure-text-minimessage:5.2.0")
+        testCompileOnly("org.projectlombok:lombok:1.18.48")
+        testAnnotationProcessor("org.projectlombok:lombok:1.18.48")
+
+        // Adventure
+        implementation("net.kyori:adventure-api:5.2.0")
+        implementation("net.kyori:adventure-text-minimessage:5.2.0")
+    }
 }
 
 tasks.test {

@@ -1,4 +1,4 @@
-package src.main.java.dev.zypec.jkit.registry;
+package dev.zypec.jkit.registry;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
