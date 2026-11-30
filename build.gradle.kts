@@ -25,9 +25,16 @@ subprojects {
         testCompileOnly("org.projectlombok:lombok:1.18.48")
         testAnnotationProcessor("org.projectlombok:lombok:1.18.48")
 
+        // Gson
+        compileOnly("com.google.code.gson:gson:2.15.0")
+        testImplementation("com.google.code.gson:gson:2.15.0")
+
         // Adventure
         implementation("net.kyori:adventure-api:5.2.0")
+        testImplementation("net.kyori:adventure-api:5.2.0")
         implementation("net.kyori:adventure-text-minimessage:5.2.0")
+        testImplementation("net.kyori:adventure-text-minimessage:5.2.0")
+        testImplementation("net.kyori:adventure-text-serializer-plain:5.2.0")
     }
 }
 

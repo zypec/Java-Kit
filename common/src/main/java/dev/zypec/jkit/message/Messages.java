@@ -1,5 +1,6 @@
 package dev.zypec.jkit.message;
 
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -33,5 +34,9 @@ public class Messages {
 
     public static Component parse(String message, TagResolver... resolvers) {
         return MINI.deserialize(message, resolvers);
+    }
+
+    public static void send(Audience audience, String message, TagResolver... resolvers) {
+        audience.sendMessage(parse(message, resolvers));
     }
 }
