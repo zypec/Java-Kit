@@ -8,7 +8,7 @@ import java.util.HashMap;
 
 @Getter
 @RequiredArgsConstructor
-public class MappedRegistry<R> {
+public class BuiltinRegistry<R> {
 
     private final HashMap<String, R> REGISTRY = new HashMap<>();
     private final String id;

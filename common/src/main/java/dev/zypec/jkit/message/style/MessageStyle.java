@@ -1,14 +1,14 @@
 package dev.zypec.jkit.message.style;
 
 import dev.zypec.jkit.message.Messages;
-import dev.zypec.jkit.registry.MappedRegistry;
+import dev.zypec.jkit.registry.BuiltinRegistry;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.StyleBuilderApplicable;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 
 public record MessageStyle(String id, StyleBuilderApplicable style) {
 
-    private static final MappedRegistry<MessageStyle> REGISTRY = new MappedRegistry<>("messages");
+    private static final BuiltinRegistry<MessageStyle> REGISTRY = new BuiltinRegistry<>("messages");
 
     public static final MessageStyle NORMAL = register("normal", NamedTextColor.WHITE);
     public static final MessageStyle SUCCESS = register("success", NamedTextColor.GREEN);
@@ -21,7 +21,7 @@ public record MessageStyle(String id, StyleBuilderApplicable style) {
         return style;
     }
 
-    public static MappedRegistry<MessageStyle> registry() {
+    public static BuiltinRegistry<MessageStyle> registry() {
         return REGISTRY;
     }
 }
