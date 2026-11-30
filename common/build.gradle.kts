@@ -8,3 +8,7 @@ version = "1.0.0"
 dependencies {
 
 }
+
+tasks.test {
+    useJUnitPlatform()
+}
